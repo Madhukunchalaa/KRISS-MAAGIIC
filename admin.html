@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kriss Maagiic Crystals — Admin Portal & Sanctuary Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        /* Admin specific styles */
+        body {
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(178, 147, 86, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(178, 147, 86, 0.04) 0%, transparent 45%);
+        }
+
+        .admin-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid rgba(178, 147, 86, 0.1);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-logo h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--charcoal);
+        }
+
+        .admin-logo span {
+            font-size: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            padding: 3px 8px;
+            background: rgba(178, 147, 86, 0.05);
+            border: 1px solid rgba(178, 147, 86, 0.2);
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Sidebar & Tab Navigation */
+        .admin-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .admin-container { grid-template-columns: 1fr; }
+        }
+
+        .admin-sidebar {
+            background: var(--bg-white);
+            border: 1px solid rgba(178, 147, 86, 0.12);
+            border-top: 1px solid var(--gold);
+            border-radius: 20px;
+            padding: 30px 20px;
+            height: fit-content;
+            backdrop-filter: var(--glass-blur);
+            box-shadow: var(--shadow-luxury);
+        }
+
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 14px 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            text-align: left;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            margin-bottom: 10px;
+        }
+
+        .tab-btn:hover {
+            color: var(--charcoal);
+            background: rgba(178, 147, 86, 0.03);
+        }
+
+        .tab-btn.active {
+            color: var(--bg-white);
+            background: var(--charcoal);
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Workspaces & Panels */
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        /* Dashboard Stat Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 45px;
+        }
+
+        @media (max-width: 1100px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .stat-card {
+            background: var(--bg-white);
+            border: 1px solid rgba(178, 147, 86, 0.12);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(178,147,86,0.02);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(178, 147, 86, 0.05);
+            border: 1px solid var(--gold-border);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: rgba(178, 147, 86, 0.05);
+            border-color: rgba(178, 147, 86, 0.15);
+            color: var(--gold);
+        }
+
+        .stat-info h4 {
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .stat-info .stat-val {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        /* Tables & Lists */
+        .luxury-table-wrapper {
+            background: var(--bg-white);
+            border: 1px solid rgba(178, 147, 86, 0.12);
+            border-radius: 20px;
+            overflow-x: auto;
+            backdrop-filter: var(--glass-blur);
+            box-shadow: var(--shadow-luxury);
+        }
+
+        table.luxury-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        table.luxury-table th {
+            padding: 18px 24px;
+            background: var(--bg-base);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-size: 10px;
+            border-bottom: 1px solid rgba(178, 147, 86, 0.1);
+        }
+
+        table.luxury-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid rgba(178, 147, 86, 0.06);
+            color: var(--text-muted);
+            font-weight: 300;
+            vertical-align: middle;
+        }
+
+        table.luxury-table tr:hover td {
+            background: rgba(178, 147, 86, 0.01);
+            color: var(--charcoal);
+        }
+
+        /* Status Pills */
+        .status-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-pill.pending { background: rgba(178,147,86,0.08); border: 1px solid var(--gold-border); color: var(--gold); }
+        .status-pill.approved { background: rgba(37,211,102,0.08); border: 1px solid rgba(37,211,102,0.2); color: #25d366; }
+        .status-pill.rejected { background: rgba(255,60,60,0.08); border: 1px solid rgba(255,60,60,0.2); color: #ff3c3c; }
+
+        /* Action Buttons */
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: var(--transition-fast);
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .action-btn:hover {
+            color: var(--charcoal);
+            background: rgba(178,147,86,0.03);
+        }
+
+        .action-btn.approve-btn:hover { color: #25d366; background: rgba(37,211,102,0.08); }
+        .action-btn.reject-btn:hover { color: #ff3c3c; background: rgba(255,60,60,0.08); }
+        .action-btn.delete-btn:hover { color: #ff3c3c; background: rgba(255,60,60,0.08); }
+
+        /* Admin Forms */
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-form-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Date Block Grid */
+        .block-manager-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .block-manager-grid { grid-template-columns: 1fr; }
+        }
+
+        .blocked-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: rgba(255,60,60,0.04);
+            border: 1px solid rgba(255,60,60,0.2);
+            border-radius: 50px;
+            color: #ff3c3c;
+            font-size: 11px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .blocked-badge button {
+            background: none;
+            border: none;
+            color: #ff3c3c;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .blocked-badge button:hover {
+            color: var(--charcoal);
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-dust"></div>
+
+    <!-- Admin Top Header Navigation -->
+    <nav class="admin-nav">
+        <div class="admin-logo">
+            <h1>Kriss Maagiic</h1>
+            <span>Temple Dashboard</span>
+        </div>
+        <div style="display:flex; gap:20px; align-items:center;">
+            <a href="index.html" class="btn-book" style="font-size:10px; padding:8px 16px;">View Live Temple</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Workspace Container -->
+    <div class="admin-container">
+        <!-- Dashboard Navigation Side Bar -->
+        <aside class="admin-sidebar">
+            <button class="tab-btn active" onclick="switchPanel(this, 'panel-bookings')">
+                <i data-lucide="calendar"></i> Booking Requests
+            </button>
+            <button class="tab-btn" onclick="switchPanel(this, 'panel-products')">
+                <i data-lucide="gem"></i> Manage Products
+            </button>
+            <button class="tab-btn" onclick="switchPanel(this, 'panel-blocking')">
+                <i data-lucide="shield-alert"></i> Block Dates & Hours
+            </button>
+            <button class="tab-btn" onclick="switchPanel(this, 'panel-testimonials')">
+                <i data-lucide="message-square"></i> Testimonials Setup
+            </button>
+        </aside>
+
+        <!-- Main Dynamic Panel Workspaces -->
+        <main class="admin-main">
+            
+            <!-- Dashboard Stats Summary -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="calendar"></i></div>
+                    <div class="stat-info">
+                        <h4>Pending Bookings</h4>
+                        <div class="stat-val" id="stat-pending-count">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="gem"></i></div>
+                    <div class="stat-info">
+                        <h4>Active Crystals</h4>
+                        <div class="stat-val" id="stat-products-count">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:#00ff66; background:rgba(0,255,102,0.05); border-color:rgba(0,255,102,0.2);"><i data-lucide="check-circle"></i></div>
+                    <div class="stat-info">
+                        <h4>Approved Sessions</h4>
+                        <div class="stat-val" id="stat-approved-count">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--amethyst); background:rgba(156,95,228,0.05); border-color:rgba(156,95,228,0.2);"><i data-lucide="message-square"></i></div>
+                    <div class="stat-info">
+                        <h4>Reviews Live</h4>
+                        <div class="stat-val" id="stat-testimonials-count">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 1: BOOKING REQUESTS -->
+            <div class="admin-panel active" id="panel-bookings">
+                <h2 class="section-title" style="font-size:22px; margin-bottom:25px;">Divine Session Bookings Intake</h2>
+                
+                <div class="luxury-table-wrapper">
+                    <table class="luxury-table">
+                        <thead>
+                            <tr>
+                                <th>Client Name</th>
+                                <th>Requested Service</th>
+                                <th>Date & Time</th>
+                                <th>Exchange Quote</th>
+                                <th>Status</th>
+                                <th style="text-align:right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PANEL 2: MANAGE PRODUCTS -->
+            <div class="admin-panel" id="panel-products">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+                    <h2 class="section-title" style="font-size:22px; margin-bottom:0;">Boutique Crystal Inventory</h2>
+                    <button class="btn-book" onclick="toggleAddProductForm()" style="font-size:10px;">+ Add New Crystal</button>
+                </div>
+
+                <!-- Add Product Collapsible Form -->
+                <div id="add-product-form-container" style="display:none; background:rgba(13,10,24,0.3); border:1px solid var(--gold-border); border-radius:15px; padding:35px; margin-bottom:30px;">
+                    <h3 style="font-family:var(--font-heading); font-size:16px; margin-bottom:20px; color:var(--gold);">Register New Mystical Stone</h3>
+                    
+                    <form id="product-form" onsubmit="saveNewProduct(event)">
+                        <div class="admin-form-grid">
+                            <div class="form-group">
+                                <label for="prod-name">Crystal Title</label>
+                                <input type="text" id="prod-name" placeholder="e.g. Amethyst Divine Cluster" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-category">Product Category</label>
+                                <select id="prod-category">
+                                    <option value="Healing Crystals">Healing Crystals</option>
+                                    <option value="Combination Bracelets">Combination Bracelets</option>
+                                    <option value="Customized Bracelets">Customized Bracelets</option>
+                                    <option value="Rashi Bracelets">Rashi Bracelets</option>
+                                    <option value="Numerology Bracelets">Numerology Bracelets</option>
+                                    <option value="Spiritual Products">Spiritual Products</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prod-desc">Main Manifestation Description</label>
+                            <textarea id="prod-desc" rows="3" placeholder="Describe the physical qualities, vibrational aura and mystical backstory of the item..." required></textarea>
+                        </div>
+
+                        <div class="admin-form-grid">
+                            <div class="form-group">
+                                <label for="prod-chakra">Chakra Association</label>
+                                <input type="text" id="prod-chakra" placeholder="e.g. Third Eye, Crown Chakra" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-purpose">Spiritual Purpose / Intention</label>
+                                <input type="text" id="prod-purpose" placeholder="e.g. Protection, Sleep Alignment" required>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-grid">
+                            <div class="form-group">
+                                <label for="prod-benefits">Key Benefits Summary</label>
+                                <input type="text" id="prod-benefits" placeholder="Clears anxieties, strengthens deep sleep patterns..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-problems">Conditions / Negative Cycles Fixed</label>
+                                <input type="text" id="prod-problems" placeholder="Insomnia, continuous overthinking..." required>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-grid">
+                            <div class="form-group">
+                                <label for="prod-price-inr">Exchange Price (INR - ₹)</label>
+                                <input type="number" id="prod-price-inr" placeholder="2100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-price-usd">Exchange Price (USD - $)</label>
+                                <input type="number" id="prod-price-usd" placeholder="45" required>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-grid">
+                            <div class="form-group">
+                                <label for="prod-image">HD Image Link (Unsplash/Imgur URL)</label>
+                                <input type="url" id="prod-image" placeholder="https://images.unsplash.com/photo-..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-care">Care Instructions</label>
+                                <input type="text" id="prod-care" placeholder="Wipe with microfiber, clear under full moon..." required>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:15px; justify-content:flex-end; margin-top:20px;">
+                            <button type="button" class="btn-secondary-hero" onclick="toggleAddProductForm()" style="padding:10px 24px; font-size:10px;">Cancel</button>
+                            <button type="submit" class="btn-book" style="font-size:10px;">Infuse & Add to Shop</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Product Inventory Table -->
+                <div class="luxury-table-wrapper">
+                    <table class="luxury-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Crystal Title</th>
+                                <th>Category</th>
+                                <th>Exchange (INR)</th>
+                                <th>Exchange (USD)</th>
+                                <th style="text-align:right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PANEL 3: BLOCK DATES & HOURS -->
+            <div class="admin-panel" id="panel-blocking">
+                <h2 class="section-title" style="font-size:22px; margin-bottom:25px;">Temple Calendar Manager</h2>
+                <p style="color:var(--text-muted); font-size:13px; font-weight:300; margin-bottom:30px;">Manage your availability. Block entire days or specific hours/time slots when you are traveling, casting long spell circles, or unavailable for video consultations.</p>
+
+                <div class="block-manager-grid">
+                    <!-- Left: block controls -->
+                    <div style="background:rgba(13,10,24,0.3); border:1px solid rgba(255,255,255,0.03); border-radius:15px; padding:30px;">
+                        <h3 style="font-family:var(--font-heading); font-size:15px; margin-bottom:20px; color:var(--gold);">Block Specific Dates</h3>
+                        
+                        <div class="form-group">
+                            <label for="block-date-input">Select Date to close</label>
+                            <input type="date" id="block-date-input" style="padding:10px; background:#050508; border-color:var(--gold-border);">
+                        </div>
+                        <button class="btn-book" onclick="blockDate()" style="font-size:10px; width:100%; padding:12px;">Add Date Block</button>
+
+                        <div style="margin-top:40px; border-top:1px solid rgba(255,255,255,0.05); padding-top:30px;">
+                            <h3 style="font-family:var(--font-heading); font-size:15px; margin-bottom:20px; color:var(--gold);">Block Specific Time Slot</h3>
+                            <div class="form-group">
+                                <label for="block-time-date">For Date</label>
+                                <input type="date" id="block-time-date" style="padding:10px; background:#050508; border-color:var(--gold-border);">
+                            </div>
+                            <div class="form-group">
+                                <label for="block-time-slot">Select Hour Slot</label>
+                                <select id="block-time-slot" style="padding:10px; background:#050508; border-color:var(--gold-border);">
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="01:00 PM">01:00 PM</option>
+                                    <option value="03:00 PM">03:00 PM</option>
+                                    <option value="04:00 PM">04:00 PM</option>
+                                    <option value="05:00 PM">05:00 PM</option>
+                                    <option value="06:00 PM">06:00 PM</option>
+                                    <option value="07:00 PM">07:00 PM</option>
+                                </select>
+                            </div>
+                            <button class="btn-book" onclick="blockTimeSlot()" style="font-size:10px; width:100%; padding:12px;">Add Hour Block</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: currently blocked indicators -->
+                    <div>
+                        <h3 style="font-family:var(--font-heading); font-size:15px; margin-bottom:15px; color:var(--gold);">Active Closed Dates:</h3>
+                        <div id="blocked-dates-list" style="margin-bottom:30px;">
+                            <!-- blocked badges -->
+                        </div>
+
+                        <h3 style="font-family:var(--font-heading); font-size:15px; margin-bottom:15px; color:var(--gold);">Active Hour Blocks:</h3>
+                        <div id="blocked-hours-list">
+                            <!-- blocked hour badges -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4: MANAGE TESTIMONIALS -->
+            <div class="admin-panel" id="panel-testimonials">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+                    <h2 class="section-title" style="font-size:22px; margin-bottom:0;">Celestial Reviews Configuration</h2>
+                    <button class="btn-book" onclick="toggleTestimonialForm()" style="font-size:10px;">+ Add Review</button>
+                </div>
+
+                <!-- Add testimonial Form -->
+                <div id="add-testimonial-form-container" style="display:none; background:rgba(13,10,24,0.3); border:1px solid var(--gold-border); border-radius:15px; padding:35px; margin-bottom:30px;">
+                    <form id="testimonial-form" onsubmit="saveNewTestimonial(event)">
+                        <div class="admin-form-grid">
+                            <div class="form-group">
+                                <label for="test-author-name">Seeker Name</label>
+                                <input type="text" id="test-author-name" placeholder="e.g. Ritika Sharma" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="test-author-role">Client Badge / Role</label>
+                                <input type="text" id="test-author-role" placeholder="e.g. Aligned Soul, Tarot Client" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="test-author-stars">Star Rating</label>
+                            <select id="test-author-stars">
+                                <option value="5">★★★★★ (5 Stars)</option>
+                                <option value="4">★★★★☆ (4 Stars)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="test-author-text">Review Content</label>
+                            <textarea id="test-author-text" rows="3" placeholder="Type the genuine review details..." required></textarea>
+                        </div>
+                        <div style="display:flex; gap:15px; justify-content:flex-end;">
+                            <button type="button" class="btn-secondary-hero" onclick="toggleTestimonialForm()" style="padding:10px 24px; font-size:10px;">Cancel</button>
+                            <button type="submit" class="btn-book" style="font-size:10px;">Save Review</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Testimonials table list -->
+                <div class="luxury-table-wrapper">
+                    <table class="luxury-table">
+                        <thead>
+                            <tr>
+                                <th>Seeker Name</th>
+                                <th>Role</th>
+                                <th>Star Rating</th>
+                                <th>Review Snippet</th>
+                                <th style="text-align:right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="testimonials-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Admin Logic controller -->
+    <script src="js/admin.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

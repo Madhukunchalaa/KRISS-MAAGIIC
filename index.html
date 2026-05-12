@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kriss Maagiic Crystals — Premium Spiritual Healing, Crystals & Services</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="Discover premium healing crystals, bespoke combination bracelets, customized rashi & numerology alignments. Book professional Tarot readings, Spell casting, and Numerology consulting with Kriss Maagiic.">
+    <meta name="keywords" content="crystals, healing stones, customized bracelets, tarot reading, spell casting, numerology, spiritual healing, rashi bracelets, spiritual jewelry">
+    <meta name="author" content="Kriss Maagiic">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- External CSS styling -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- GSAP for Luxurious Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        /* Specific page styles not included in main design tokens */
+        
+        /* Hero Section - Luxury Editorial Split Layout */
+        .cosmic-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 60px 80px 60px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (max-width: 991px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .cosmic-hero { padding: 120px 20px 60px 20px; }
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-pretitle {
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 54px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            color: var(--charcoal);
+        }
+
+        .hero-title span {
+            color: var(--gold);
+            font-weight: 800;
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            font-weight: 500; /* Thicker, premium description weight */
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+            max-width: 580px;
+        }
+
+        @media (max-width: 991px) {
+            .hero-subtitle { margin: 0 auto 40px auto; }
+        }
+
+        .hero-btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 991px) {
+            .hero-btn-group { justify-content: center; }
+        }
+
+        .btn-primary-hero {
+            padding: 16px 36px;
+            background: var(--charcoal);
+            color: var(--bg-white);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--charcoal);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .btn-primary-hero:hover {
+            transform: translateY(-3px);
+            background: transparent;
+            color: var(--charcoal);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-secondary-hero {
+            padding: 16px 36px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .btn-secondary-hero:hover {
+            background: rgba(178, 147, 86, 0.05);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .hero-image-col {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 55px rgba(178, 147, 86, 0.12);
+            border: 1px solid var(--gold-border);
+            aspect-ratio: 4/5;
+        }
+
+        .hero-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-img-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Ambient Prism Flare in Hero */
+        .prism-flare {
+            position: absolute;
+            top: -20%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(236, 231, 244, 0.5) 0%, rgba(249, 243, 245, 0.2) 60%, transparent 100%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+
+        /* Shop By Intention Section */
+        .intention-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .intention-card {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(178, 147, 86, 0.12);
+            border-top: 1px solid var(--gold-border);
+            padding: 45px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(178, 147, 86, 0.03);
+        }
+
+        .intention-card:hover {
+            background: var(--bg-white);
+            border-top-color: var(--gold);
+            box-shadow: var(--shadow-luxury), 0 0 25px var(--gold-glow);
+            transform: translateY(-5px);
+        }
+
+        .intention-card .aura-glow {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 25px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: rgba(178, 147, 86, 0.05);
+            border: 1px solid rgba(178, 147, 86, 0.15);
+            color: var(--gold);
+            transition: var(--transition-fast);
+        }
+
+        .intention-card:hover .aura-glow {
+            background: var(--charcoal);
+            color: var(--bg-white);
+            border-color: var(--charcoal);
+        }
+
+        .intention-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .intention-card p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* E-Commerce Grid Tabs */
+        .category-tabs-container {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 45px;
+            justify-content: center;
+        }
+
+        .category-tab {
+            padding: 10px 24px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(178, 147, 86, 0.15);
+            border-radius: 50px;
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .category-tab:hover, .category-tab.active {
+            color: var(--charcoal);
+            border-color: var(--gold);
+            background: rgba(178, 147, 86, 0.05);
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background: var(--bg-white);
+            border: 1px solid rgba(178, 147, 86, 0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(178, 147, 86, 0.02);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-luxury), 0 0 25px rgba(178, 147, 86, 0.08);
+            border-color: rgba(178, 147, 86, 0.3);
+        }
+
+        .prod-img-wrapper {
+            position: relative;
+            height: 270px;
+            overflow: hidden;
+            background: #fcfcfc;
+        }
+
+        .prod-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .prod-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .prod-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--gold-border);
+            border-radius: 50px;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .prod-info {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .prod-name {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .prod-short {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 450; /* Robust, modern catalog description weight */
+            line-height: 1.7;
+        }
+
+        .prod-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(178, 147, 86, 0.08);
+            padding-top: 20px;
+            margin-top: auto;
+        }
+
+        .prod-price {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .btn-buy-now {
+            padding: 10px 22px;
+            background: rgba(178, 147, 86, 0.05);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-buy-now:hover {
+            background: var(--charcoal);
+            color: var(--bg-white);
+            border-color: var(--charcoal);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Combined Intake Smart Form split layout */
+        .smart-form-container {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 991px) {
+            .smart-form-container { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        .form-info h3 {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+
+        .luxury-form {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(253, 252, 249, 0.9) 100%);
+            border: 1px solid rgba(178, 147, 86, 0.18);
+            border-top: 4px solid var(--gold); /* Luxurious top gilded border */
+            border-radius: 24px;
+            padding: 55px 45px;
+            box-shadow: 0 30px 70px rgba(178, 147, 86, 0.05), 0 10px 20px rgba(0, 0, 0, 0.01);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            position: relative;
+        }
+
+        @media (max-width: 480px) {
+            .luxury-form { padding: 35px 24px; }
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .form-group label span.lbl-star {
+            color: var(--gold);
+            font-size: 11px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(249, 248, 244, 0.7);
+            border: 1px solid rgba(178, 147, 86, 0.15);
+            border-radius: 10px;
+            color: var(--charcoal);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--bg-white);
+            box-shadow: 0 8px 25px rgba(178, 147, 86, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit-form {
+            width: 100%;
+            padding: 18px;
+            background: var(--charcoal);
+            color: var(--bg-white);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 50px; /* Fully rounded elegant button */
+            border: 1px solid var(--charcoal);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            margin-top: 10px;
+        }
+
+        .btn-submit-form:hover {
+            transform: translateY(-3px);
+            background: transparent;
+            color: var(--charcoal);
+            box-shadow: 0 15px 35px rgba(178, 147, 86, 0.15);
+            border-color: var(--gold);
+        }
+
+        /* Booking System Inside Modal */
+        .calendar-section {
+            margin: 30px 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .calendar-day {
+            background: var(--bg-base);
+            border: 1px solid rgba(178, 147, 86, 0.12);
+            border-radius: 10px;
+            padding: 18px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--gold);
+            background: rgba(178, 147, 86, 0.03);
+        }
+
+        .calendar-day.selected {
+            background: var(--charcoal);
+            border-color: var(--charcoal);
+            color: var(--bg-white);
+        }
+
+        .calendar-day.selected .cal-day, .calendar-day.selected .cal-num, .calendar-day.selected .cal-mon {
+            color: var(--bg-white);
+        }
+
+        .calendar-day.blocked {
+            opacity: 0.25;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .calendar-day .cal-day { font-size: 8px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+        .calendar-day .cal-num { font-size: 20px; font-weight: 700; color: var(--charcoal); }
+        .calendar-day .cal-mon { font-size: 8px; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .slots-section {
+            margin-top: 30px;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .slot-btn {
+            background: var(--bg-base);
+            border: 1px solid rgba(178, 147, 86, 0.15);
+            border-radius: 8px;
+            color: var(--charcoal);
+            padding: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .slot-btn:hover {
+            border-color: var(--gold);
+            background: rgba(178, 147, 86, 0.03);
+        }
+
+        .slot-btn.selected {
+            background: var(--charcoal);
+            color: var(--bg-white);
+            border-color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        .slot-btn.unavailable {
+            opacity: 0.25;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Video Section Gallery Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .video-card {
+            background: var(--bg-white);
+            border: 1px solid rgba(178, 147, 86, 0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            height: 220px;
+            box-shadow: 0 10px 30px rgba(178,147,86,0.02);
+        }
+
+        .video-card .vid-thumb {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-base);
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition-smooth);
+        }
+
+        .video-card:hover .vid-thumb {
+            transform: scale(1.05);
+            opacity: 0.85;
+        }
+
+        .video-card .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(28,27,24,0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-fast);
+        }
+
+        .play-overlay .btn-play-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-white);
+            border: 1px solid rgba(178,147,86,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 25px rgba(178, 147, 86, 0.1);
+        }
+
+        .video-card:hover .btn-play-circle {
+            transform: scale(1.1);
+            background: var(--charcoal);
+            color: var(--bg-white);
+            border-color: var(--charcoal);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .vid-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 2;
+        }
+
+        .vid-title {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--bg-white);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            letter-spacing: 0.5px;
+        }
+
+        /* Slide-out Cart Panel */
+        .slide-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 440px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            z-index: 1100;
+            box-shadow: -15px 0 50px rgba(178, 147, 86, 0.08);
+            border-left: 1px solid var(--gold-border);
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .slide-panel.active {
+            right: 0;
+        }
+
+        @media (max-width: 480px) {
+            .slide-panel {
+                width: 100%;
+                right: -100%;
+                padding: 30px 20px;
+            }
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(178,147,86,0.1);
+            padding-bottom: 20px;
+        }
+
+        .panel-header h3 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .panel-close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .panel-close-btn:hover {
+            color: var(--gold);
+        }
+
+        /* Cart items styling */
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(178,147,86,0.06);
+            position: relative;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--gold-border);
+        }
+
+        .cart-item-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-info .price-line {
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-base);
+            border-radius: 4px;
+            padding: 4px 8px;
+            width: fit-content;
+        }
+
+        .qty-control button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .cart-remove-btn {
+            position: absolute;
+            top: 15px;
+            right: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        /* Product Detail Modal Layout */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(28,27,24,0.35);
+            backdrop-filter: blur(8px);
+            z-index: 1200;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-wrapper {
+            background: var(--bg-white);
+            border: 1px solid var(--gold-border);
+            border-radius: 24px;
+            max-width: 950px;
+            width: 100%;
+            box-shadow: 0 30px 70px rgba(178, 147, 86, 0.15);
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.92);
+            transition: var(--transition-smooth);
+        }
+
+        .modal-overlay.active .modal-wrapper {
+            transform: scale(1);
+        }
+
+        .modal-body-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            height: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .modal-body-grid { grid-template-columns: 1fr; }
+            .modal-wrapper { max-height: 90%; overflow-y: auto; }
+        }
+
+        .modal-img-col {
+            position: relative;
+            height: 100%;
+            min-height: 380px;
+        }
+
+        .modal-img-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-info-col {
+            padding: 50px;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        .detail-meta-tabs {
+            margin-top: 35px;
+            border-top: 1px solid rgba(178, 147, 86, 0.1);
+            padding-top: 25px;
+        }
+
+        .meta-row {
+            display: flex;
+            margin-bottom: 14px;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(178,147,86,0.04);
+            padding-bottom: 8px;
+        }
+
+        .meta-row span.lbl {
+            width: 160px;
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .meta-row span.val {
+            color: var(--charcoal);
+            font-weight: 500;
+        }
+
+        /* Testimonials Styles */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .test-card {
+            background: rgba(255,255,255,0.7);
+            border: 1px solid rgba(178,147,86,0.12);
+            padding: 40px;
+            border-radius: 16px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 30px rgba(178,147,86,0.02);
+        }
+
+        .test-card:hover {
+            border-color: var(--gold);
+            background: var(--bg-white);
+            box-shadow: var(--shadow-luxury);
+            transform: translateY(-3px);
+        }
+
+        .test-stars {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .test-text {
+            font-size: 14px;
+            font-weight: 500; /* Thick, elegant testimonial quote */
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .test-author h4 {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            color: var(--charcoal);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .test-author span {
+            font-size: 11px;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        /* Meet the Founder section */
+        .founder-img-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--gold-border);
+            box-shadow: 0 20px 45px rgba(178, 147, 86, 0.1);
+        }
+
+        .founder-img-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 50%, rgba(250,249,246,0.95) 100%);
+        }
+
+        /* Notice banner */
+        .notice-banner {
+            background: rgba(178, 147, 86, 0.04);
+            border: 1px solid var(--gold-border);
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--gold);
+            margin: 45px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            line-height: 1.6;
+        }
+
+        /* Booking Duration Custom Select Radio */
+        .radio-lbl-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .radio-lbl {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid rgba(178,147,86,0.15);
+            background: var(--bg-base);
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .radio-lbl:hover {
+            border-color: var(--gold);
+        }
+
+        .radio-lbl.active {
+            background: var(--charcoal);
+            color: var(--bg-white);
+            border-color: var(--charcoal);
+        }
+
+        /* Services Grid Layout - Sacred Cathedral Arch & Tarot Card Theme */
+        .service-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(253, 251, 246, 0.95) 100%);
+            border: 1px solid rgba(178, 147, 86, 0.16);
+            border-radius: 160px 160px 24px 24px; /* Sacred Arch Gothic Portal shape */
+            padding: 70px 40px 45px 40px; /* Spacious top padding for the arch curve */
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 15px 45px rgba(178, 147, 86, 0.02);
+            position: relative;
+            text-align: center; /* Balanced sacred centering */
+            overflow: hidden;
+        }
+
+        /* Nested gold line border mimicking a premium Tarot card back */
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            border: 1px solid rgba(178, 147, 86, 0.15);
+            border-radius: 145px 145px 14px 14px;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 2;
+        }
+
+        /* Subtle top gold indicator line */
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            opacity: 0.3;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 30px 65px rgba(178, 147, 86, 0.12), 0 10px 20px rgba(0, 0, 0, 0.01);
+            transform: translateY(-8px);
+        }
+
+        .service-card:hover::before {
+            border-color: rgba(178, 147, 86, 0.45);
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border-radius: 149px 149px 18px 18px;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+            width: 140px;
+        }
+
+        /* Serial step progression font */
+        .service-step-num {
+            font-family: var(--font-heading);
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            display: block;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 3;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--charcoal);
+            line-height: 1.4;
+            position: relative;
+            z-index: 3;
+            padding: 0 10px;
+        }
+
+        .service-cat-badge {
+            display: inline-block;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 30px;
+            opacity: 0.85;
+            position: relative;
+            z-index: 3;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #33312c; /* Deep luxury charcoal for high contrast */
+            font-weight: 550; /* Highly legible thicker body text */
+            position: relative;
+            z-index: 3;
+            padding: 0 5px;
+        }
+
+        .service-inclusions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 35px;
+            border-top: 1px solid rgba(178, 147, 86, 0.12); /* Slightly darker divider */
+            padding-top: 25px;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .service-inclusions span {
+            font-size: 12.5px;
+            color: #423f3a; /* Darker carbon tone */
+            font-weight: 600; /* Thicker and highly distinct list items */
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        /* Clean and flat stylish price block */
+        .service-prices {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(178, 147, 86, 0.03); /* Soft warm gold tint */
+            border-top: 1px solid rgba(178, 147, 86, 0.12);
+            border-bottom: 1px solid rgba(178, 147, 86, 0.12);
+            padding: 20px 0;
+            border-radius: 12px; /* Softly rounded price bar */
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .price-opt {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .price-opt span {
+            font-size: 8.5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #5a5750; /* Bolder label gray */
+            margin-bottom: 6px;
+            font-weight: 700; /* Highly readable tags */
+        }
+
+        .price-opt strong {
+            font-family: var(--font-heading);
+            font-size: 19px;
+            color: #1c1b18; /* Rich deep charcoal black */
+            font-weight: 900; /* Ultra thick luxury numbers */
+            transition: var(--transition-fast);
+        }
+
+        .service-card:hover .price-opt strong {
+            color: var(--gold);
+        }
+
+        .btn-book-service {
+            width: 100%;
+            padding: 16px;
+            background: var(--charcoal);
+            border: 1px solid var(--charcoal);
+            color: var(--bg-white);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 3;
+        }
+
+        .btn-book-service:hover {
+            background: transparent;
+            color: var(--charcoal);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(178, 147, 86, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile & Tablet Responsiveness for Arch Portals */
+        @media (max-width: 768px) {
+            .service-card {
+                border-radius: 120px 120px 24px 24px; /* Proportional, softer arch for compact screens */
+                padding: 60px 24px 35px 24px; /* Maximizes horizontal space for card readability */
+            }
+            .service-card::before {
+                top: 12px;
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+                border-radius: 108px 108px 14px 14px;
+            }
+            .service-card:hover::before {
+                top: 8px;
+                left: 8px;
+                right: 8px;
+                bottom: 8px;
+                border-radius: 112px 112px 18px 18px;
+            }
+            .service-card h3 {
+                font-size: 17px;
+                padding: 0;
+            }
+            .service-prices {
+                padding: 16px 10px;
+                margin-bottom: 25px;
+            }
+            .price-opt strong {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-dust"></div>
+
+    <!-- Trail cursors (desktops only) -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="custom-cursor-follower" id="custom-cursor-follower"></div>
+
+    <!-- Location detection badge -->
+    <div class="country-detector-tag">
+        <span class="dot"></span>
+        <span id="detected-country">Detecting Aura...</span>
+        <span style="color:var(--gold); opacity:0.8;">|</span>
+        <span id="detected-currency" style="color:var(--gold); font-weight:600;">INR Mode</span>
+    </div>
+
+    <!-- Sacred Header Navigation -->
+    <header class="sacred-header">
+        <div class="brand-logo" onclick="window.scrollTo(0,0)">
+            <h2>Kriss Maagiic</h2>
+            <span>Crystals & Spiritual Healing</span>
+        </div>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="#shop">Shop Intention</a></li>
+            <li><a href="#services">Sacred Services</a></li>
+            <li><a href="#custom-studio">Intake Studio</a></li>
+            <li><a href="#videos">Sacred Reels</a></li>
+            <li><a href="#founder">Our Light</a></li>
+            <li class="admin-link"><a href="admin.html" style="border:1px solid rgba(178,147,86,0.3); border-radius:50px; padding: 5px 12px; font-size:10px; color: var(--gold);">Admin</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="openCartSidebar()">
+                <i data-lucide="shopping-cart"></i>
+                <span class="badge cart-count" id="header-cart-badge">0</span>
+            </button>
+            <button class="btn-book" onclick="window.location.hash = 'services'">Book Sacred Session</button>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Cosmic Hero Section - High-End Split Layout -->
+    <section class="cosmic-hero" id="hero">
+        <div class="prism-flare"></div>
+        <div class="hero-grid">
+            <div class="hero-content">
+                <span class="hero-pretitle">✦ High Vibrational Alignment ✦</span>
+                <h1 class="hero-title">Manifest Your <span>Spiritual Blueprint</span></h1>
+                <p class="hero-subtitle">Bespoke customized bracelets, raw healing crystals, and ritualistic cosmic services curated by an initiated healer to shield your aura, ignite wealth, and reveal destiny.</p>
+                <div class="hero-btn-group">
+                    <button class="btn-primary-hero" onclick="window.location.hash = 'shop'">Shop Holy Crystals</button>
+                    <button class="btn-secondary-hero" onclick="window.location.hash = 'custom-studio'">Request Custom Recommendation</button>
+                </div>
+            </div>
+            
+            <div class="hero-image-col">
+                <!-- Using premium generated image altar.png -->
+                <div class="hero-img-wrapper" id="hero-interactive-image">
+                    <img src="assets/altar.png" alt="Sacred Healing Altar" id="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Intention Section -->
+    <section class="editorial-section" id="intentions">
+        <div class="text-center animate-on-scroll" style="text-align: center; margin-bottom: 40px;">
+            <div class="section-badge"><i data-lucide="compass" style="width:12px;height:12px;"></i> Cosmic Navigation</div>
+            <h2 class="section-title">Shop Sacred Intention</h2>
+            <p class="section-desc" style="margin: 0 auto 40px auto;">Crystals carry frequencies. Choose the focus your soul desires, and let the elemental stone synchronize with your energy field.</p>
+        </div>
+
+        <div class="intention-grid">
+            <div class="intention-card animate-on-scroll" onclick="window.location.hash = 'shop'; setCategory('Combination Bracelets')">
+                <div class="aura-glow">
+                    <i data-lucide="heart"></i>
+                </div>
+                <h3>Love & Harmony</h3>
+                <p>Amplify relationship fidelity, self-acceptance, and heart chakra alignment.</p>
+            </div>
+            <div class="intention-card animate-on-scroll" onclick="window.location.hash = 'shop'; setCategory('Healing Crystals')">
+                <div class="aura-glow">
+                    <i data-lucide="gem"></i>
+                </div>
+                <h3>Wealth & Abundance</h3>
+                <p>Unlock entrepreneurial prosperity, attract positive career flow, and clear debt blocks.</p>
+            </div>
+            <div class="intention-card animate-on-scroll" onclick="window.location.hash = 'shop'; setCategory('Healing Crystals')">
+                <div class="aura-glow">
+                    <i data-lucide="shield"></i>
+                </div>
+                <h3>Aura Protection</h3>
+                <p>Ground negative external energy fields, hex blocks, and EMF radiation.</p>
+            </div>
+            <div class="intention-card animate-on-scroll" onclick="window.location.hash = 'shop'; setCategory('Healing Crystals')">
+                <div class="aura-glow">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <h3>Peace & Serenity</h3>
+                <p>Soften anxious breathing patterns, clear overthinking, and enjoy restorative sleep.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-Commerce Store Section -->
+    <section class="editorial-section" id="shop">
+        <div class="text-center animate-on-scroll" style="text-align: center; margin-bottom: 40px;">
+            <div class="section-badge"><i data-lucide="store" style="width:12px;height:12px;"></i> Manifestation Boutique</div>
+            <h2 class="section-title">Our Premium Crystals & Bracelets</h2>
+            <p class="section-desc" style="margin: 0 auto 40px auto;">Each piece is personally cleansed under structural full-moon light and infused with positive spell invocations by our founder prior to dispatch.</p>
+        </div>
+
+        <!-- Category Filtering Tabs -->
+        <div class="category-tabs-container animate-on-scroll">
+            <div class="category-tab active" data-cat="All">All Items</div>
+            <div class="category-tab" data-cat="Healing Crystals">Healing Crystals</div>
+            <div class="category-tab" data-cat="Combination Bracelets">Combination Bracelets</div>
+            <div class="category-tab" data-cat="Customized Bracelets">Customized Bracelets</div>
+            <div class="category-tab" data-cat="Rashi Bracelets">Rashi Bracelets</div>
+            <div class="category-tab" data-cat="Numerology Bracelets">Numerology Bracelets</div>
+            <div class="category-tab" data-cat="Spiritual Products">Spiritual Products</div>
+        </div>
+
+        <!-- Shop grid container -->
+        <div class="shop-grid" id="shop-grid">
+            <!-- Rendered by JavaScript dynamically -->
+        </div>
+
+        <div class="notice-banner">
+            <i data-lucide="info" style="width:16px;height:16px;"></i>
+            <span><strong>International Shipping Notice:</strong> For custom orders/gifts outside of India, please connect with our sanctuary team directly via Email or WhatsApp.</span>
+        </div>
+    </section>
+
+    <!-- Combined Smart Consultation Intake Form -->
+    <section class="editorial-section" id="custom-studio" style="padding-top: 100px; padding-bottom: 100px; border-top: 1px solid rgba(178, 147, 86, 0.08); border-bottom: 1px solid rgba(178, 147, 86, 0.08);">
+        <div class="smart-form-container">
+            <div class="form-info animate-on-scroll">
+                <div class="section-badge"><i data-lucide="file-text" style="width:12px;height:12px;"></i> Cosmic Consultation</div>
+                <h2 class="section-title">Divine Suggestion & Custom Bracelet Intake</h2>
+                <p class="section-desc">Don't know which crystal to choose? Or looking to manifest a high-vibrational, bespoke combination bracelet created specifically for your energetic deficiencies?</p>
+                
+                <h3 style="font-family:var(--font-heading); font-weight:800; font-size:18px; margin-bottom:20px; color:var(--charcoal);">How It Works:</h3>
+                <ul style="list-style:none; margin-bottom:35px; font-weight:450; font-size:14px; color:var(--text-muted); line-height: 1.8;">
+                    <li style="margin-bottom:14px; display:flex; align-items:center; gap:12px;"><i data-lucide="check" style="color:var(--gold); width:16px; height:16px;"></i> <span>Submit your details, current problems, and life intentions.</span></li>
+                    <li style="margin-bottom:14px; display:flex; align-items:center; gap:12px;"><i data-lucide="check" style="color:var(--gold); width:16px; height:16px;"></i> <span>Our founder manually calculates your astrological and numerological blocks.</span></li>
+                    <li style="margin-bottom:14px; display:flex; align-items:center; gap:12px;"><i data-lucide="check" style="color:var(--gold); width:16px; height:16px;"></i> <span>We design and spell-infuse a custom crystal layout tailored just for you.</span></li>
+                    <li style="margin-bottom:14px; display:flex; align-items:center; gap:12px;"><i data-lucide="check" style="color:var(--gold); width:16px; height:16px;"></i> <span>Receive design options and price points directly on WhatsApp.</span></li>
+                </ul>
+
+                <!-- Embedded Luxury Collateral image showcasing the custom product -->
+                <div class="founder-img-wrapper animate-on-scroll" style="margin-top: 40px; border-radius: 20px; overflow: hidden; border: 1px solid var(--gold-border); box-shadow: 0 15px 40px rgba(178, 147, 86, 0.05);">
+                    <img src="assets/custom_bracelet.png" alt="Bespoke Customized Crystal Arrangement" style="width:100%; height:240px; object-fit:cover; transition: var(--transition-smooth);">
+                </div>
+            </div>
+
+            <div class="luxury-form animate-on-scroll">
+                <div style="text-align: center; margin-bottom: 35px; border-bottom: 1px solid rgba(178,147,86,0.08); padding-bottom: 25px;">
+                    <h3 style="font-family: var(--font-heading); font-size:16px; font-weight:800; text-transform:uppercase; letter-spacing:2px; color:var(--charcoal); margin-bottom:5px;">✦ Portal of Intentions ✦</h3>
+                    <p style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gold); font-weight:600;">Infuse Your Energy Blueprint</p>
+                </div>
+
+                <form id="smart-form" onsubmit="submitSmartIntakeForm(event)">
+                    <div class="form-group">
+                        <label for="smart-name"><span class="lbl-star">✦</span> Sacred Name</label>
+                        <input type="text" id="smart-name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smart-contact"><span class="lbl-star">✦</span> WhatsApp Phone / Email</label>
+                        <input type="text" id="smart-contact" placeholder="+91 88971-XXXXX or name@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smart-problems"><span class="lbl-star">✦</span> Current Obstacles / Problems faced</label>
+                        <textarea id="smart-problems" rows="3" placeholder="Describe negative cycles, career locks, health concerns, anxiety patterns, or relationship friction you are looking to clear..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smart-goals"><span class="lbl-star">✦</span> Core Intention / Goals</label>
+                        <textarea id="smart-goals" rows="2" placeholder="Wealth expansion, negative shield protection, self-love, study alignment, specific manifestation..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smart-crystals"><span class="lbl-star">✦</span> Do you have any crystal preferences?</label>
+                        <input type="text" id="smart-crystals" placeholder="Amethyst, Pyrite, Tiger's Eye, Rose Quartz... (Optional)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smart-budget"><span class="lbl-star">✦</span> Your Budget Preference</label>
+                        <select id="smart-budget">
+                            <option value="₹1,500 - ₹3,000 (INR)">₹1,500 - ₹3,000 (INR)</option>
+                            <option value="₹3,000 - ₹6,000 (INR)">₹3,000 - ₹6,000 (INR)</option>
+                            <option value="₹6,000+ (INR) Premium Grade">₹6,000+ (INR) Premium Grade</option>
+                            <option value="$35 - $65 (USD) International">$35 - $65 (USD) International</option>
+                            <option value="$65 - $120 (USD) International">$65 - $120 (USD) International</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit-form">Send Sacred Energy Profile</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sacred Services Booking System Section -->
+    <section class="editorial-section" id="services">
+        <div class="text-center animate-on-scroll" style="text-align: center; margin-bottom: 40px;">
+            <div class="section-badge"><i data-lucide="calendar" style="width:12px;height:12px;"></i> Cosmic Services</div>
+            <h2 class="section-title">Sacred Intuitive Sessions</h2>
+            <p class="section-desc" style="margin: 0 auto 40px auto;">Directly book highly personalized tarot readings, custom spells, and astro-numerology charts. All sessions require manual founder approval to guarantee aligned schedules.</p>
+        </div>
+
+        <div class="grid-2" id="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+            <!-- Injected by app.js -->
+        </div>
+    </section>
+
+    <!-- Video Section Gallery -->
+    <section class="editorial-section" id="videos">
+        <div class="text-center" style="text-align: center; margin-bottom: 40px;">
+            <div class="section-badge"><i data-lucide="video" style="width:12px;height:12px;"></i> Aura Reels</div>
+            <h2 class="section-title">Sacred Reels & Showcases</h2>
+            <p class="section-desc" style="margin: 0 auto 40px auto;">Explore informational spell casting, tarot demonstrations, spiritual healing insights, and premium product energy reveals.</p>
+        </div>
+
+        <div class="video-grid" id="video-gallery">
+            <div class="video-card animate-on-scroll">
+                <div class="vid-thumb" style="background-image: url('assets/bestsellers.png');"></div>
+                <div class="play-overlay">
+                    <div class="btn-play-circle"><i data-lucide="play"></i></div>
+                </div>
+                <div class="vid-info">
+                    <span class="vid-title">✦ Clearing Career Blocks with Amethyst Spell</span>
+                </div>
+            </div>
+            <div class="video-card animate-on-scroll">
+                <div class="vid-thumb" style="background-image: url('assets/altar.png');"></div>
+                <div class="play-overlay">
+                    <div class="btn-play-circle"><i data-lucide="play"></i></div>
+                </div>
+                <div class="vid-info">
+                    <span class="vid-title">✦ Natural Pyrite Raw Crystals Wealth Energy</span>
+                </div>
+            </div>
+            <div class="video-card animate-on-scroll">
+                <div class="vid-thumb" style="background-image: url('assets/custom_bracelet.png');"></div>
+                <div class="play-overlay">
+                    <div class="btn-play-circle"><i data-lucide="play"></i></div>
+                </div>
+                <div class="vid-info">
+                    <span class="vid-title">✦ Customized Citrine + Clear Quartz Charging Ritual</span>
+                </div>
+            </div>
+            <div class="video-card animate-on-scroll">
+                <div class="vid-thumb" style="background-image: url('assets/founder.png');"></div>
+                <div class="play-overlay">
+                    <div class="btn-play-circle"><i data-lucide="play"></i></div>
+                </div>
+                <div class="vid-info">
+                    <span class="vid-title">✦ Client Voice Chat Tarot Reading Structure Showcase</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Founder Section -->
+    <section class="stripe-section" id="founder">
+        <div class="stripe-inner">
+            <div class="grid-2" style="align-items: center;">
+                <div class="founder-img-wrapper animate-on-scroll">
+                    <!-- Using premium generated image founder.png -->
+                    <img src="assets/founder.png" alt="Kriss Maagiic Founder" style="width:100%; height:550px; object-fit:cover;" id="founder-img">
+                    <div style="position: absolute; bottom: 30px; left: 30px; z-index:2;">
+                        <h3 style="font-family: var(--font-heading); font-size:22px; color:var(--charcoal); letter-spacing:1px; margin-bottom:5px;">Kriss Maagiic</h3>
+                        <span style="font-size:11px; text-transform:uppercase; color:var(--gold); letter-spacing:2px; font-weight: 600;">Initiated Astrologer & Energy Alchemist</span>
+                    </div>
+                </div>
+
+                <div class="founder-info animate-on-scroll">
+                    <div class="section-badge"><i data-lucide="sparkles" style="width:12px;height:12px;"></i> Our Sanctuary</div>
+                    <h2 class="section-title">The Spiritual Journey</h2>
+                    <p class="section-desc" style="margin-bottom:25px;">Welcome to our sacred temple. I am Kriss, an initiated holistic healer, cosmic astrologer, and crystal energy worker. Over the past decade, my spiritual path has been centered around understanding the subtle energy vibrations that govern our material realities.</p>
+                    <p class="section-desc" style="margin-bottom:25px;">I started Kriss Maagiic Crystals because I saw a world disconnected from its energetic compass, suffering from chronic blocks, trauma, and negative physical traps. We do not mass-produce jewelry. Every single crystal, bracelet arrangement, and sacred session is individually selected, calculated, and activated by me with divine spell-rituals to anchor your soul's supreme frequency.</p>
+                    <p class="section-desc" style="margin-bottom:35px;">When you wear a Kriss Maagiic piece or book a tarot session, you are initiating a sacred contract of transformation and light. Let's clear the shadow, unlock wealth, and manifest absolute cosmic abundance together.</p>
+                    <button class="btn-book" onclick="window.location.hash = 'custom-studio'">Request Aura Consult</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials of Light Section -->
+    <section class="editorial-section" id="testimonials">
+        <div class="text-center" style="text-align: center; margin-bottom: 40px;">
+            <div class="section-badge"><i data-lucide="message-square" style="width:12px;height:12px;"></i> Seeker Reviews</div>
+            <h2 class="section-title">Testimonials of Light</h2>
+            <p class="section-desc" style="margin: 0 auto 40px auto;">Read genuine stories of energetic breakthroughs, healing breakthroughs, and successful manifestations from our global seeker circle.</p>
+        </div>
+
+        <div class="testimonials-grid" id="testimonials-grid">
+            <!-- Rendered by JavaScript dynamically -->
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="editorial-section" style="margin-top: 80px; border-top: 1px solid var(--gold-border-bright); text-align: center; padding: 80px 40px; background: transparent;">
+        <h2 style="font-family:var(--font-heading); font-size:28px; letter-spacing:6px; color:var(--charcoal); margin-bottom:15px; text-transform:uppercase;">KRISS MAAGIIC</h2>
+        <p style="font-size:10px; text-transform:uppercase; letter-spacing:4px; color:var(--text-muted); margin-bottom:40px; font-weight:600;">Crystals ✦ Astrology ✦ Tarot ✦ Altar Spells</p>
+        
+        <div style="display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-bottom:40px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted);">
+            <a href="#hero">Sanctuary Home</a>
+            <a href="#shop">Manifest Shop</a>
+            <a href="#services">Sacred Bookings</a>
+            <a href="#custom-studio">Bespoke Bracelet Studio</a>
+            <a href="admin.html" style="color:var(--gold);">Admin Portal Access</a>
+        </div>
+
+        <div style="border-top:1px solid rgba(178,147,86,0.08); padding-top:40px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+            <p style="font-size:11px; color:var(--text-muted); margin-bottom:0; font-weight:300;">© 2026 Kriss Maagiic Crystals. Created with holy alignment. All Rights Reserved.</p>
+            <div style="display:flex; gap:20px;">
+                <a href="https://www.instagram.com/krissmaagiiccrystals" target="_blank" style="color:var(--text-muted); transition:var(--transition-fast);"><i data-lucide="instagram"></i></a>
+                <a href="https://wa.me/message/PHNCBUYLSUXLA1" target="_blank" style="color:var(--text-muted); transition:var(--transition-fast);"><i data-lucide="message-circle"></i></a>
+                <a href="mailto:support@krissmaagiiccrystals.com" style="color:var(--text-muted); transition:var(--transition-fast);"><i data-lucide="mail"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Help Button -->
+    <a href="https://wa.me/message/PHNCBUYLSUXLA1" target="_blank" class="whatsapp-float">
+        <i data-lucide="message-square"></i>
+    </a>
+
+    <!-- CART SIDEBAR PANEL -->
+    <div class="slide-panel" id="cart-sidebar">
+        <div class="panel-header">
+            <h3>Sacred Cart (<span class="cart-count">0</span>)</h3>
+            <button class="panel-close-btn" onclick="closeCartSidebar()">×</button>
+        </div>
+        <div id="cart-items-list" style="flex-grow:1; overflow-y:auto; margin-bottom:30px;">
+            <!-- Cart items injected dynamically -->
+        </div>
+        <div style="border-top:1px solid rgba(178,147,86,0.1); padding-top:25px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-weight:600; font-size:15px; text-transform:uppercase; letter-spacing:0.5px;">
+                <span>Cosmic Exchange:</span>
+                <span id="cart-total-price" style="color:var(--gold); font-family:var(--font-heading); font-size:18px;">₹0</span>
+            </div>
+            <button class="btn-submit-form" onclick="triggerCartCheckout()">Checkout via WhatsApp</button>
+            <p style="text-align:center; font-size:10px; color:var(--text-muted); margin-top:15px; font-style:italic;">This packages your cart items and starts a direct booking order on WhatsApp with the healer.</p>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAILS MODAL -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-wrapper">
+            <button class="panel-close-btn" onclick="closeProductModal()" style="position:absolute; top:20px; right:20px; z-index:10;">×</button>
+            <div class="modal-body-grid">
+                <div class="modal-img-col">
+                    <img id="modal-img" src="" alt="Crystal Detail">
+                </div>
+                <div class="modal-info-col">
+                    <span class="section-badge" id="modal-purpose">Wealth & Manifestation</span>
+                    <h2 class="section-title" id="modal-title" style="font-size:24px; margin-bottom:15px; margin-top:10px;">Cosmic Crystal Name</h2>
+                    <div style="font-family:var(--font-heading); font-size:24px; color:var(--gold); font-weight:700; margin-bottom:20px;" id="modal-price">₹2100</div>
+                    
+                    <p id="modal-desc" style="font-size:13px; font-weight:300; color:var(--text-muted); margin-bottom:25px; line-height:1.7;">Detailed crystal description.</p>
+                    
+                    <div class="detail-meta-tabs">
+                        <div class="meta-row">
+                            <span class="lbl">Chakra Association</span>
+                            <span class="val" id="modal-chakra">Solar Plexus, Crown</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="lbl">Key Benefits</span>
+                            <span class="val" id="modal-benefits">Attracts money & abundance.</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="lbl">When To Use</span>
+                            <span class="val" id="modal-whentouse">During business meetings.</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="lbl">How To Activate</span>
+                            <span class="val" id="modal-howtouse">Sage cleanse on full moon.</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="lbl">Aura Problem Fixes</span>
+                            <span class="val" id="modal-problems">Financial stagnation.</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="lbl">Care Instructions</span>
+                            <span class="val" id="modal-care">Wipe with dry microfiber.</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-submit-form" id="modal-add-cart-btn" style="margin-top:30px;">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING SYSTEM SELECTION MODAL -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-wrapper" style="max-width:700px; padding:40px; max-height:90vh; overflow-y:auto; border-radius:24px;">
+            <button class="panel-close-btn" onclick="closeBookingModal()" style="position:absolute; top:20px; right:20px; z-index:10;">×</button>
+            <div class="section-badge"><i data-lucide="calendar"></i> Booking Portal</div>
+            <h2 class="section-title" id="booking-service-title" style="font-size:24px; margin-bottom:15px; margin-top:10px;">Tarot Reading Session</h2>
+            <p style="color:var(--text-muted); font-size:13px; font-weight:300; margin-bottom:25px;">Please select your session duration, date, and preferred hour. Booking requires manual founder review and validation prior to payment confirmations.</p>
+            
+            <form id="booking-form" onsubmit="submitBookingRequest(event)">
+                <!-- Duration selection -->
+                <div class="form-group">
+                    <label>Session Duration</label>
+                    <div class="radio-lbl-group">
+                        <div class="radio-lbl active" id="duration-30-lbl" onclick="setDuration('30min')">30 Mins (₹1200)</div>
+                        <div class="radio-lbl" id="duration-60-lbl" onclick="setDuration('60min')">1 Hour (₹2000)</div>
+                    </div>
+                </div>
+
+                <!-- Simple calendar selector -->
+                <div class="calendar-section">
+                    <label style="display:block; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; font-weight:600;">Select Date</label>
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Time slots -->
+                <div class="slots-section">
+                    <label style="display:block; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; font-weight:600;">Available Hour Slots</label>
+                    <div class="slots-grid" id="slots-grid">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Personal Information -->
+                <div style="margin-top:35px; border-top:1px solid rgba(178,147,86,0.1); padding-top:25px;">
+                    <div class="form-group">
+                        <label for="book-name">Sacred Name</label>
+                        <input type="text" id="book-name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-phone">WhatsApp Contact Number</label>
+                        <input type="text" id="book-phone" placeholder="Include country code (e.g., +91 88971-XXXXX)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-email">Email Address</label>
+                        <input type="email" id="book-email" placeholder="name@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-details">Intake Details (Birth Dates, Specific Tarot Questions, etc.)</label>
+                        <textarea id="book-details" rows="3" placeholder="For Numerology: Include birth date/time. For Tarot/Spells: Describe current concerns, issues, or specific questions..." required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-form" style="margin-top:20px;">Submit Booking Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+    <script>
+        // Init vector icons
+        lucide.createIcons();
+
+        // Helper to trigger set category tab from intention card clicks
+        function setCategory(catName) {
+            const tabs = document.querySelectorAll('.category-tab');
+            tabs.forEach(tab => {
+                if (tab.getAttribute('data-cat') === catName) {
+                    tab.click();
+                }
+            });
+        }
+
+        // Generate Sample Testimonials on Load
+        function renderTestimonialsList() {
+            const list = document.getElementById('testimonials-grid');
+            if (!list) return;
+
+            const tList = JSON.parse(localStorage.getItem('testimonials') || '[]');
+            list.innerHTML = '';
+            
+            tList.forEach(t => {
+                const card = document.createElement('div');
+                card.className = 'test-card animate-on-scroll';
+                card.innerHTML = `
+                    <div class="test-stars">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div>
+                    <p class="test-text">"${t.text}"</p>
+                    <div class="test-author">
+                        <h4>${t.name}</h4>
+                        <span>✦ ${t.role}</span>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        // Trigger on DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTestimonialsList();
+            
+            // GSAP luxurious smooth scroll reveals
+            setTimeout(() => {
+                gsap.registerPlugin(ScrollTrigger);
+                
+                // Hero elements entrance trigger
+                const tl = gsap.timeline();
+                tl.from('.hero-content h1', { duration: 1.2, y: 50, opacity: 0, ease: 'power3.out' })
+                  .from('.hero-content p', { duration: 1, y: 30, opacity: 0, ease: 'power3.out' }, '-=0.8')
+                  .from('.hero-btn-group', { duration: 1, y: 20, opacity: 0, ease: 'power3.out' }, '-=0.8')
+                  .from('#hero-interactive-image', { duration: 1.5, scale: 0.95, opacity: 0, ease: 'power2.out' }, '-=1.2');
+
+                // Parallax scroll zoom trigger for the interactive hero image!
+                gsap.to('#hero-img', {
+                    scrollTrigger: {
+                        trigger: '.cosmic-hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: true
+                    },
+                    y: 60,
+                    scale: 1.08,
+                    ease: 'none'
+                });
+
+                // Fade and rise animations on scrolling sections
+                gsap.utils.toArray('.animate-on-scroll').forEach(section => {
+                    gsap.from(section, {
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top 88%',
+                            toggleActions: 'play none none none'
+                        },
+                        duration: 1.4,
+                        y: 50,
+                        opacity: 0,
+                        ease: 'power4.out'
+                    });
+                });
+            }, 300);
+        });
+    </script>
+</body>
+</html>
